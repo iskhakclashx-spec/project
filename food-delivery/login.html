@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Вход - FoodExpress</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-utensils"></i>
+                <h2>FoodExpress</h2>
+                <p>Вход в систему</p>
+            </div>
+            
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Роль</label>
+                    <select id="userRole" required>
+                        <option value="admin">Администратор</option>
+                        <option value="courier">Курьер</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" id="username" placeholder="Введите логин" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="password" placeholder="Введите пароль" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+            </form>
+            
+            <div class="back-to-site">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Вернуться на главную</a>
+            </div>
+            
+            <div class="demo-credentials">
+                <p><strong>Демо-доступ:</strong></p>
+                <p>Админ: admin / admin123</p>
+                <p>Курьер: courier1 / courier123</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

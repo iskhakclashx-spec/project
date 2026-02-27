@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ панель - FoodExpress</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <script>
+        (function() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user || user.role !== 'admin') {
+                window.location.href = 'login.html?role=admin';
+            }
+        })();
+    </script>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>FoodExpress Admin</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="admin.html" class="active">Админ</a>
+                <a href="courier.html">Курьер</a>
+            </div>
+            <div class="user-info">
+                <span id="adminName">Администратор</span>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-sidebar">
+            <div class="admin-menu">
+                <button class="admin-menu-item active" onclick="showSection('products')">
+                    <i class="fas fa-box"></i> Товары
+                </button>
+                <button class="admin-menu-item" onclick="showSection('orders')">
+                    <i class="fas fa-shopping-bag"></i> Заказы
+                </button>
+                <button class="admin-menu-item" onclick="showSection('couriers')">
+                    <i class="fas fa-bicycle"></i> Курьеры
+                </button>
+                <button class="admin-menu-item" onclick="showSection('statistics')">
+                    <i class="fas fa-chart-bar"></i> Статистика
+                </button>
+            </div>
+        </div>
+        
+        <div class="admin-content">
+            <div id="products-section" class="admin-section active">
+                <div class="section-header">
+                    <h2>Управление меню</h2>
+                    <button class="add-btn" onclick="showAddProductModal()">
+                        <i class="fas fa-plus"></i> Добавить товар
+                    </button>
+                </div>
+                
+                <div class="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Изображение</th>
+                                <th>Название</th>
+                                <th>Категория</th>
+                                <th>Цена</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div id="orders-section" class="admin-section">
+                <h2>Активные заказы</h2>
+                <div class="orders-grid" id="ordersGrid"></div>
+            </div>
+            
+            <div id="couriers-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Управление курьерами</h2>
+                    <button class="add-btn" onclick="showAddCourierModal()">
+                        <i class="fas fa-plus"></i> Добавить курьера
+                    </button>
+                </div>
+                
+                <div class="couriers-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Имя</th>
+                                <th>Логин</th>
+                                <th>Телефон</th>
+                                <th>Статус</th>
+                                <th>Активных заказов</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="couriersTableBody"></tbody>
+                    </table>
+                </div>
+                
+                <h3 style="margin-top: 30px;">Статистика курьеров</h3>
+                <div class="courier-stats" id="courierStats"></div>
+            </div>
+            
+            <div id="statistics-section" class="admin-section">
+                <h2>Статистика</h2>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-shopping-bag"></i>
+                        <div class="stat-info">
+                            <h3>Всего заказов</h3>
+                            <p id="totalOrders">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div class="stat-info">
+                            <h3>Выручка</h3>
+                            <p id="totalRevenue">0 ₽</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3>Клиентов</h3>
+                            <p id="totalCustomers">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-bicycle"></i>
+                        <div class="stat-info">
+                            <h3>Курьеров</h3>
+                            <p id="totalCouriers">0</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 30px;">График заказов</h3>
+                <div class="chart-container" id="ordersChart"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить товар</h3>
+                <button onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label>Название</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Категория</label>
+                    <select id="productCategory" required>
+                        <option value="pizza">Пицца</option>
+                        <option value="burger">Бургер</option>
+                        <option value="drinks">Напитки</option>
+                        <option value="desserts">Десерты</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Цена</label>
+                    <input type="number" id="productPrice" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>URL изображения</label>
+                    <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+                </div>
+                
+                <button type="submit" class="submit-btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="courierModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить курьера</h3>
+                <button onclick="closeCourierModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="courierForm" onsubmit="saveCourier(event)">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" id="courierName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Логин</label>
+                    <input type="text" id="courierUsername" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" id="courierPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="courierPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="courierEmail">
+                </div>
+                
+                <button type="submit" class="submit-btn">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

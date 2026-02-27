@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель курьера - FoodExpress</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <script>
+        (function() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user || user.role !== 'courier') {
+                window.location.href = 'login.html?role=courier';
+            }
+        })();
+    </script>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bicycle"></i>
+                <span>FoodExpress Courier</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="admin.html">Админ</a>
+                <a href="courier.html" class="active">Курьер</a>
+            </div>
+            <div class="user-info">
+                <span id="courierName">Загрузка...</span>
+                <div class="courier-status" id="courierStatus">
+                    <span class="status-indicator online"></span>
+                    <span>Онлайн</span>
+                </div>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="courier-container">
+        <div class="notifications-panel">
+            <h3><i class="fas fa-bell"></i> Уведомления</h3>
+            <div class="notifications-list" id="notificationsList"></div>
+            
+            <div class="courier-profile">
+                <h4>Мой профиль</h4>
+                <div id="courierProfile"></div>
+                <button class="toggle-status-btn" onclick="toggleCourierStatus()">
+                    <i class="fas fa-power-off"></i> Сменить статус
+                </button>
+            </div>
+        </div>
+        
+        <div class="orders-panel">
+            <h3>Доступные заказы</h3>
+            <div class="available-orders" id="availableOrders"></div>
+            
+            <h3>Мои заказы</h3>
+            <div class="my-orders" id="myOrders"></div>
+            
+            <h3>История доставок</h3>
+            <div class="order-history" id="orderHistory"></div>
+        </div>
+    </div>
+
+    <div id="orderDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Детали заказа</h3>
+                <button onclick="closeOrderDetails()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="orderDetailsContent"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courier.js"></script>
+</body>
+</html>

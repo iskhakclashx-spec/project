@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>FoodExpress - Доставка еды</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>FoodExpress</span>
+            </div>
+            
+            <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="active">Главная</a>
+                <a href="#menu">Меню</a>
+                <a href="#cart" onclick="toggleCart()">Корзина</a>
+                <a href="login.html?role=admin">Админ</a>
+                <a href="login.html?role=courier">Курьер</a>
+            </div>
+            
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="active">Главная</a>
+        <a href="#menu" onclick="closeMobileMenu()">Меню</a>
+        <a href="#cart" onclick="toggleCart(); closeMobileMenu()">Корзина</a>
+        <a href="login.html?role=admin">Админ</a>
+        <a href="login.html?role=courier">Курьер</a>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1>Доставка вкусной еды</h1>
+            <p>Быстро, вкусно, удобно</p>
+        </div>
+    </div>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Наше меню</h2>
+        <div class="category-tabs">
+            <button class="category-btn active" data-category="all">Все</button>
+            <button class="category-btn" data-category="pizza">Пицца</button>
+            <button class="category-btn" data-category="burger">Бургеры</button>
+            <button class="category-btn" data-category="drinks">Напитки</button>
+            <button class="category-btn" data-category="desserts">Десерты</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <section id="cart" class="cart-section">
+        <div class="cart-overlay" onclick="toggleCart()"></div>
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Корзина</h3>
+                <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span id="cartTotal">0 ₽</span>
+            </div>
+            <button class="checkout-btn" onclick="showCheckout()">Оформить заказ</button>
+        </div>
+    </section>
+
+    <section id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Оформление заказа</h3>
+                <button onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="orderForm" onsubmit="placeOrder(event)">
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Адрес доставки</label>
+                    <div class="address-input-group">
+                        <input type="text" id="address" placeholder="Введите адрес" required>
+                        <button type="button" class="map-btn" onclick="showAddressOnMap()">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </button>
+                        <button type="button" class="location-btn" onclick="getCurrentLocation()">
+                            <i class="fas fa-location-dot"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="map" style="height: 300px; display: none;"></div>
+                
+                <div class="form-group">
+                    <label>Способ оплаты</label>
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="cash" checked>
+                            <i class="fas fa-money-bill"></i> Наличными
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Комментарий к заказу</label>
+                    <textarea id="orderComment" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-order-btn">Подтвердить заказ</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
